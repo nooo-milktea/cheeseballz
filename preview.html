@@ -3619,6 +3619,12 @@ body::before{
 .cam6-page .cam6-stage video,.fsmodal-stage.k6 video{
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(0deg,rgba(0,0,0,0) 0,#000 3%,#000 97%,rgba(0,0,0,0) 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(0deg,rgba(0,0,0,0) 0,#000 3%,#000 97%,rgba(0,0,0,0) 100%)!important;
 }
+
+/* 蕾丝框：摄影区上沿顶到蕾丝边 */
+.cam6-page .cam6-stage video,.fsmodal-stage.k6 video{
+  top:4.5%!important;height:47.2%!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(0deg,rgba(0,0,0,0) 0,#000 1.5%,#000 97.5%,rgba(0,0,0,0) 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(0deg,rgba(0,0,0,0) 0,#000 1.5%,#000 97.5%,rgba(0,0,0,0) 100%)!important;
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Pacifico&family=Great+Vibes&family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
@@ -4794,7 +4800,7 @@ var vw=v.videoWidth, vh=v.videoHeight, s=Math.max(W/vw,H/vh), dw=vw*s, dh=vh*s;
       var W=934*2,H=1168*2; c.width=W; c.height=H;
       var ctx=c.getContext('2d');
       ctx.fillStyle='#fffdf6'; ctx.fillRect(0,0,W,H);
-      var rx=W*0.02, ry=H*0.055, rw=W*0.96, rh=H*0.46;
+      var rx=W*0.02, ry=H*0.045, rw=W*0.96, rh=H*0.472;
       ctx.save(); ctx.beginPath(); ctx.rect(rx,ry,rw,rh); ctx.clip();
       var vw=v.videoWidth, vh=v.videoHeight, s=Math.max(rw/vw,rh/vh), dw=vw*s, dh=vh*s;
       if(facing6==='user'){ ctx.translate(rx+rw,ry); ctx.scale(-1,1); ctx.drawImage(v,(rw-dw)/2,(rh-dh)/2,dw,dh); }
