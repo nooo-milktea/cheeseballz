@@ -3614,6 +3614,11 @@ body::before{
 .fsmodal-stage.k6 video{
   top:5.5%!important;height:46%!important;
 }
+
+/* 蕾丝框：上下虚化收紧，不再留白 */
+.cam6-page .cam6-stage video,.fsmodal-stage.k6 video{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(0deg,rgba(0,0,0,0) 0,#000 3%,#000 97%,rgba(0,0,0,0) 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(0deg,rgba(0,0,0,0) 0,#000 3%,#000 97%,rgba(0,0,0,0) 100%)!important;
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Pacifico&family=Great+Vibes&family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
