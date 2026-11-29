@@ -3577,6 +3577,11 @@ body::before{
   mask-image:radial-gradient(ellipse 31% 21.5% at 50% 74.5%,#000 78%,rgba(0,0,0,.55) 92%,transparent 100%)!important;
   -webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;
 }
+
+/* 蕾丝框：画面要盖在相框图之上（相框椭圆内不是透明，而是浅色底），否则看不到 */
+.cam6-page .cam6-stage video{z-index:3!important}
+.cam6-page .cam6-frame{z-index:2!important}
+.fsmodal-stage.k6 video{z-index:3!important}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Pacifico&family=Great+Vibes&family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
@@ -4745,13 +4750,13 @@ var vw=v.videoWidth, vh=v.videoHeight, s=Math.max(W/vw,H/vh), dw=vw*s, dh=vh*s;
       var W=934*2,H=1168*2; c.width=W; c.height=H;
       var ctx=c.getContext('2d');
       ctx.fillStyle='#fffdf6'; ctx.fillRect(0,0,W,H);
+      if(fr&&fr.naturalWidth) ctx.drawImage(fr,0,0,W,H);
       var cx=W*0.50, cy=H*0.745, rx=W*0.31, ry=H*0.215;
       ctx.save(); ctx.beginPath(); ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2); ctx.clip();
       var vw=v.videoWidth, vh=v.videoHeight, s=Math.max((rx*2)/vw,(ry*2)/vh), dw=vw*s, dh=vh*s;
       if(facing6==='user'){ ctx.translate(cx+rx,cy-ry); ctx.scale(-1,1); ctx.drawImage(v,(rx*2-dw)/2,(ry*2-dh)/2,dw,dh); }
       else { ctx.drawImage(v,cx-rx+(rx*2-dw)/2,cy-ry+(ry*2-dh)/2,dw,dh); }
       ctx.restore();
-      if(fr&&fr.naturalWidth) ctx.drawImage(fr,0,0,W,H);
       var dataUrl=c.toDataURL('image/jpeg',0.92);
       var se=document.getElementById('stripempty6'); if(se) se.style.display='none';
       var tc=document.getElementById('trayCount6'); if(tc) tc.textContent=String((+tc.textContent||0)+1);
