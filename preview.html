@@ -3631,6 +3631,12 @@ body::before{
   top:3.8%!important;height:48%!important;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4.5%,#000 95.5%,transparent 100%),linear-gradient(0deg,rgba(0,0,0,0) 0,#000 .8%,#000 98%,rgba(0,0,0,0) 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 4.5%,#000 95.5%,transparent 100%),linear-gradient(0deg,rgba(0,0,0,0) 0,#000 .8%,#000 98%,rgba(0,0,0,0) 100%)!important;
 }
+
+/* 蕾丝框：画面在相框下层（全屏也一样） */
+.cam6-page .cam6-stage video{z-index:1!important}
+.cam6-page .cam6-frame{z-index:2!important}
+.fsmodal-stage.k6 video{z-index:1!important}
+.fsmodal-stage.k6 img{z-index:2!important}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Pacifico&family=Great+Vibes&family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
